@@ -111,7 +111,7 @@
   .dl-num, .num, .chip b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
 
   .feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
-  .feat .pic { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(69,51,45,.12); }
+  .feat .pic { display: block; cursor: zoom-in; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(69,51,45,.12); }
   .feat img { display: block; width: 100%; height: auto; transition: transform .3s; }
   .feat .pic:hover img { transform: scale(1.03); }
   .feat-text { padding: 18px 4px 0; text-align: center; }
@@ -183,9 +183,24 @@
   .ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); } .tt { background: #111; } .fb { background: #1877f2; }
   /* WhatsApp in the bottom corner: with the number on a wide screen, the round button alone on a phone. */
   .wa-float { position: fixed; z-index: 5; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 52px; padding: 8px 18px 8px 14px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.28); direction: ltr; }
+  /* A feature picture in large (script: "The feature pictures"). */
+  html:has(.lb[open]) { overflow: hidden; }
+  .lb { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #0b0f18; color: #fff; }
+  .lb-stage { position: absolute; inset: 12px 0 60px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .lb-stage img { --h: 100vh; --h: 100dvh; flex: none; width: min(100vw - 168px, (var(--h) - 72px) * 1.6, 1600px); height: auto; aspect-ratio: 8 / 5; border-radius: 10px; background: center / 100% 100% no-repeat; color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .lb button, .lb-cap { z-index: 1; } /* above a zoomed picture */
+  .lb button { position: absolute; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; display: grid; place-items: center; background: rgba(38,46,64,.92); color: #fff; cursor: pointer; }
+  @media (hover: hover) { .lb button:hover { background: var(--green); color: var(--brown); } }
+  .lb-close { top: 16px; inset-inline-end: 18px; }
+  .lb-prev, .lb-next { top: calc(50% - 48px); }
+  .lb-prev { inset-inline-start: 18px; }
+  .lb-next { inset-inline-end: 18px; }
+  [dir="rtl"] .lb-prev svg, [dir="rtl"] .lb-next svg { transform: scaleX(-1); }
+  .lb-cap { position: absolute; inset: auto 76px 0; height: 60px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 17px; line-height: 1.3; text-align: center; text-shadow: 0 0 6px #000, 0 0 2px #000; pointer-events: none; }
+  .lb-cap .num { color: #b6bfcd; font-size: 15px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 72px 16px 88px; }
 
-  .dl:focus-visible, .lang-switch a:focus-visible, .video:focus-visible, .pic:focus-visible, .pro-btn:focus-visible, summary:focus-visible, .soc:focus-visible, .watch:focus-visible, .subscribe:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
+  .dl:focus-visible, .lang-switch a:focus-visible, .video:focus-visible, .pic:focus-visible, .lb button:focus-visible, .pro-btn:focus-visible, summary:focus-visible, .soc:focus-visible, .watch:focus-visible, .subscribe:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   @media (max-width: 960px) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -208,6 +223,10 @@
     .stats { margin-top: -14px; }
     .cmp tbody th { padding-inline-start: 18px; }
     .wa-float { width: 56px; height: 56px; padding: 0; }
+    .lb-stage { inset: 72px 0 calc(80px + env(safe-area-inset-bottom)); }
+    .lb-stage img { width: min(100vw - 16px, (var(--h) - 160px) * 1.6); border-radius: 6px; }
+    .lb-prev, .lb-next { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .lb-cap { bottom: env(safe-area-inset-bottom); height: 80px; flex-direction: column; gap: 2px; }
     .wa-float .num { display: none; }
   }
 </style>
@@ -244,52 +263,66 @@
     <h2 id="features-h" data-t="featuresTitle">Features</h2>
     <div class="feats">
       <article class="feat">
-        <a class="pic" href="/img/relay-1280.webp" target="_blank"><img src="/img/relay-640.webp" srcset="/img/relay-640.webp 640w, /img/relay-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Relays and contactors" data-label="f1" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/relay-1600.webp" target="_blank"><img src="/img/relay-800.webp" srcset="/img/relay-800.webp 800w, /img/relay-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Relays and contactors" data-label="f1" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f1">Relays and contactors</span></h3>
           <p data-t="f1d">Draw the circuit and run it live.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/plc-1280.webp" target="_blank"><img src="/img/plc-640.webp" srcset="/img/plc-640.webp 640w, /img/plc-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="PLC programming" data-label="f2" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/plc-1600.webp" target="_blank"><img src="/img/plc-800.webp" srcset="/img/plc-800.webp 800w, /img/plc-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="PLC programming" data-label="f2" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f2">PLC programming</span></h3>
           <p data-t="f2d">Ladder logic, with simulated Download to PLC.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/pneumatics-1280.webp" target="_blank"><img src="/img/pneumatics-640.webp" srcset="/img/pneumatics-640.webp 640w, /img/pneumatics-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Pneumatics" data-label="f3" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/pneumatics-1600.webp" target="_blank"><img src="/img/pneumatics-800.webp" srcset="/img/pneumatics-800.webp 800w, /img/pneumatics-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Pneumatics" data-label="f3" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f3">Pneumatics</span></h3>
           <p data-t="f3d">Cylinders, valves and electro-pneumatics.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/labs-1280.webp" target="_blank"><img src="/img/labs-640.webp" srcset="/img/labs-640.webp 640w, /img/labs-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Labs" data-label="f4" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/labs-1600.webp" target="_blank"><img src="/img/labs-800.webp" srcset="/img/labs-800.webp 800w, /img/labs-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Labs" data-label="f4" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f4">Labs</span></h3>
           <p data-t="f4d">Your circuit drives a small animated factory.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/trend-1280.webp" target="_blank"><img src="/img/trend-640.webp" srcset="/img/trend-640.webp 640w, /img/trend-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Trend + process model" data-label="f5" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/trend-1600.webp" target="_blank"><img src="/img/trend-800.webp" srcset="/img/trend-800.webp 800w, /img/trend-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Trend + process model" data-label="f5" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f5">Trend + process model</span> <span class="badge" dir="ltr">Pro</span></h3>
           <p data-t="f5d">Watch pressure and level change live.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/realistic-1280.webp" target="_blank"><img src="/img/realistic-640.webp" srcset="/img/realistic-640.webp 640w, /img/realistic-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Realistic view" data-label="f6" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/realistic-1600.webp" target="_blank"><img src="/img/realistic-800.webp" srcset="/img/realistic-800.webp 800w, /img/realistic-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Realistic view" data-label="f6" loading="lazy" decoding="async"></a>
         <div class="feat-text">
           <h3><span data-t="f6">Realistic view</span> <span class="badge" dir="ltr">Pro</span></h3>
           <p data-t="f6d">Panel, breakers and motors, operated live.</p>
         </div>
       </article>
       <article class="feat">
-        <a class="pic" href="/img/lessons-1280.webp" target="_blank"><img src="/img/lessons-640.webp" srcset="/img/lessons-640.webp 640w, /img/lessons-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="Lessons + certificates" data-label="f7" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/lessons-1600.webp" target="_blank"><img src="/img/lessons-800.webp" srcset="/img/lessons-800.webp 800w, /img/lessons-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Lessons" data-label="f7" loading="lazy" decoding="async"></a>
         <div class="feat-text">
-          <h3><span data-t="f7">Lessons + certificates</span></h3>
-          <p data-t="f7d">32 lessons, 4 courses, certificate of participation.</p>
+          <h3><span data-t="f7">Lessons</span></h3>
+          <p data-t="f7d">32 lessons in 4 courses, step by step.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/certificate-1600.webp" target="_blank"><img src="/img/certificate-800.webp" srcset="/img/certificate-800.webp 800w, /img/certificate-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Participation certificate" data-label="f8" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f8">Participation certificate</span> <span class="badge" dir="ltr">Pro</span></h3>
+          <p data-t="f8d">With your name, after every completed course.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/arabic-1600.webp" target="_blank"><img src="/img/arabic-800.webp" srcset="/img/arabic-800.webp 800w, /img/arabic-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="4 languages" data-label="f9" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f9">4 languages</span></h3>
+          <p data-t="f9d">Arabic, English, Swedish and French.</p>
         </div>
       </article>
     </div>
@@ -485,6 +518,14 @@
 
 <footer data-t="footer">© 2026 Eng. Ahmed Radhi - Taqniyat Al-Hiti</footer>
 
+<dialog class="lb" id="lb" data-label="featuresTitle" aria-label="Features">
+  <button type="button" class="lb-close" data-label="lbClose" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="lb-stage"></div>
+  <button type="button" class="lb-prev" data-label="lbPrev" aria-label="Previous picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-next" data-label="lbNext" aria-label="Next picture"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-cap" aria-live="polite"><b></b><span class="num"></span></div>
+</dialog>
+
 <script>
   // <build> tools/build.mjs runs this part too: after a change here, run "node tools/build.mjs".
   var TEXT = {
@@ -537,8 +578,15 @@
       f5d: "شاهد الضغط والمستوى يتغيران مباشرة.",
       f6: "العرض الواقعي",
       f6d: "لوحة وقواطع ومحركات تعمل أمامك.",
-      f7: "الدروس والشهادات",
-      f7d: "32 درساً في 4 دورات، مع شهادة مشاركة.",
+      f7: "الدروس",
+      f7d: "32 درساً في 4 دورات، خطوة بخطوة.",
+      f8: "شهادة مشاركة",
+      f8d: "باسمك، بعد إكمال كل دورة.",
+      f9: "4 لغات",
+      f9d: "العربية والإنجليزية والسويدية والفرنسية.",
+      lbClose: "إغلاق",
+      lbPrev: "الصورة السابقة",
+      lbNext: "الصورة التالية",
       compareTitle: 'مجاني أم <bdi dir="ltr">Pro</bdi>؟',
       colFree: "مجاني",
       r1: "دوائر الريليه",
@@ -611,8 +659,15 @@
       f5d: "Watch pressure and level change live.",
       f6: "Realistic view",
       f6d: "Panel, breakers and motors, operated live.",
-      f7: "Lessons + certificates",
-      f7d: "32 lessons, 4 courses, certificate of participation.",
+      f7: "Lessons",
+      f7d: "32 lessons in 4 courses, step by step.",
+      f8: "Participation certificate",
+      f8d: "With your name, after every completed course.",
+      f9: "4 languages",
+      f9d: "Arabic, English, Swedish and French.",
+      lbClose: "Close",
+      lbPrev: "Previous picture",
+      lbNext: "Next picture",
       compareTitle: "Free vs Pro",
       colFree: "Free",
       r1: "Relay circuits",
@@ -685,8 +740,15 @@
       f5d: "Se tryck och nivå ändras i realtid.",
       f6: "Realistisk vy",
       f6d: "Skåp, brytare och motorer som manövreras direkt.",
-      f7: "Lektioner + intyg",
-      f7d: "32 lektioner, 4 kurser, deltagarintyg.",
+      f7: "Lektioner",
+      f7d: "32 lektioner i 4 kurser, steg för steg.",
+      f8: "Deltagarintyg",
+      f8d: "Med ditt namn, efter varje avslutad kurs.",
+      f9: "4 språk",
+      f9d: "Arabiska, engelska, svenska och franska.",
+      lbClose: "Stäng",
+      lbPrev: "Föregående bild",
+      lbNext: "Nästa bild",
       compareTitle: "Gratis eller Pro",
       colFree: "Gratis",
       r1: "Reläkretsar",
@@ -759,8 +821,15 @@
       f5d: "Pression et niveau changent en direct.",
       f6: "Vue réaliste",
       f6d: "Armoire, disjoncteurs et moteurs, manœuvrés en direct.",
-      f7: "Leçons + certificats",
-      f7d: "32 leçons, 4 cours, certificat de participation.",
+      f7: "Leçons",
+      f7d: "32 leçons, 4 cours, étape par étape.",
+      f8: "Attestation de participation",
+      f8d: "À votre nom, après chaque cours terminé.",
+      f9: "4 langues",
+      f9d: "Arabe, anglais, suédois et français.",
+      lbClose: "Fermer",
+      lbPrev: "Image précédente",
+      lbNext: "Image suivante",
       compareTitle: "Gratuit ou Pro",
       colFree: "Gratuit",
       r1: "Circuits à relais",
@@ -880,6 +949,104 @@
     this.replaceWith(box);
     f.focus();
   });
+
+  // The feature pictures: a click opens the large one. Close: X, Esc or a click beside it. Arrows, arrow keys or a swipe: the next one.
+  // Two fingers or a double click zoom. Without JavaScript, or with Ctrl / middle click, it is a normal link.
+  (function () {
+    var box = document.getElementById("lb"), stage = box.querySelector(".lb-stage"), pics = document.querySelectorAll(".feat .pic");
+    if (!box.showModal) return;
+    var img, at = 0, zoom = 1, x = 0, y = 0; // the picture's scale, and how far its middle is from the middle of the stage
+    var fingers = new Map(), from, moved = false, alone = false, lastTap = 0;
+
+    function draw() {
+      var mx = Math.max(0, (img.offsetWidth * zoom - stage.clientWidth) / 2), my = Math.max(0, (img.offsetHeight * zoom - stage.clientHeight) / 2);
+      x = Math.max(-mx, Math.min(mx, x));
+      y = Math.max(-my, Math.min(my, y));
+      img.style.transform = zoom > 1 ? "translate(" + x + "px," + y + "px) scale(" + zoom + ")" : "";
+    }
+    /** The point of the picture under (px, py) stays where it is. */
+    function zoomBy(k, px, py) {
+      var r = stage.getBoundingClientRect(), to = Math.max(1, Math.min(6, zoom * k));
+      px -= r.left + r.width / 2;
+      py -= r.top + r.height / 2;
+      x = px - (px - x) * to / zoom;
+      y = py - (py - y) * to / zoom;
+      zoom = to;
+      draw();
+    }
+    function show(n) {
+      at = (n + pics.length) % pics.length;
+      var small = pics[at].firstElementChild;
+      img = new Image();
+      img.draggable = false;
+      img.alt = small.alt;
+      img.style.backgroundImage = 'url("' + (small.currentSrc || small.src) + '")'; // until the large one is there
+      img.onload = function () { new Image().src = pics[(at + 1) % pics.length].href; };
+      img.src = pics[at].href;
+      stage.replaceChildren(img);
+      zoom = 1; x = y = 0;
+      box.querySelector(".lb-cap b").textContent = small.alt;
+      box.querySelector(".lb-cap .num").textContent = (at + 1) + " / " + pics.length;
+    }
+    /** 1 = the picture on the right, -1 = on the left: in Arabic the next one is on the left. */
+    function side(d) { show(at + (document.documentElement.dir === "rtl" ? -d : d)); }
+
+    pics.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        fingers.clear();
+        box.showModal();
+        show(i);
+      });
+    });
+    box.querySelector(".lb-close").addEventListener("click", function () { box.close(); });
+    box.querySelector(".lb-prev").addEventListener("click", function () { show(at - 1); });
+    box.querySelector(".lb-next").addEventListener("click", function () { show(at + 1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); side(e.key === "ArrowRight" ? 1 : -1); }
+    });
+    window.addEventListener("resize", function () { if (box.open) draw(); });
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (!fingers.size) { from = [e.clientX, e.clientY]; moved = false; alone = true; }
+      else { moved = true; alone = false; }
+      fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", function (e) {
+      var a = fingers.get(e.pointerId), b = null;
+      if (!a) return;
+      var now = [e.clientX, e.clientY];
+      fingers.forEach(function (p, id) { if (id !== e.pointerId) b = b || p; });
+      fingers.set(e.pointerId, now);
+      if (b) {
+        x += (now[0] - a[0]) / 2;
+        y += (now[1] - a[1]) / 2;
+        zoomBy(Math.hypot(now[0] - b[0], now[1] - b[1]) / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1), (now[0] + b[0]) / 2, (now[1] + b[1]) / 2);
+        return;
+      }
+      if (Math.hypot(now[0] - from[0], now[1] - from[1]) > 8) moved = true;
+      if (zoom > 1) { x += now[0] - a[0]; y += now[1] - a[1]; draw(); }
+    });
+    function up(e) {
+      if (!fingers.delete(e.pointerId) || fingers.size) return;
+      var dx = e.clientX - from[0], dy = e.clientY - from[1];
+      if (e.type === "pointerup" && alone && zoom === 1 && e.pointerType !== "mouse" && Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) side(dx < 0 ? 1 : -1);
+    }
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    // Without this, the browser's own fling after a swipe swallows a quick tap on X.
+    stage.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    stage.addEventListener("click", function (e) {
+      if (moved) return;
+      var r = img.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { box.close(); return; }
+      if (e.timeStamp - lastTap < 350) { lastTap = 0; zoomBy(zoom > 1 ? 1 / zoom : 2.5, e.clientX, e.clientY); }
+      else lastTap = e.timeStamp;
+    });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // the strip around the stage
+  })();
 
   // Shared links with #classic, #plc, #autocad or #scada: the group's first card comes into view (the list opens if it is closed),
   // and the group's cards light up for about 2 seconds.

@@ -127,7 +127,10 @@
   .cmp th, .cmp td { padding: 13px 12px; text-align: center; font-weight: 600; }
   .cmp tbody tr { border-top: 1px solid var(--line); }
   .cmp thead { background: var(--brown); color: #f5efe9; }
-  .cmp thead th { font-weight: 700; width: 25%; }
+  .cmp thead th { font-weight: 700; width: 28%; }
+  .cmp td { line-height: 1.35; }
+  .cmp .full { color: var(--name-on-light); font-weight: 700; }
+  .cmp small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--muted); }
   .cmp thead th:last-child { color: var(--green); }
   .cmp tbody th { text-align: start; padding-inline-start: 24px; }
   .y, .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-weight: 700; line-height: 1; }
@@ -221,13 +224,22 @@
     .faq { padding: 4px 18px; }
     .faq p { font-size: 15px; }
     .stats { margin-top: -14px; }
-    .cmp tbody th { padding-inline-start: 18px; }
+    .cmp { font-size: 16px; }
+    .cmp th, .cmp td { padding: 12px 6px; }
+    .cmp tbody th { padding-inline-start: 16px; line-height: 1.45; }
+    .cmp small { font-size: 12px; white-space: nowrap; }
     .wa-float { width: 56px; height: 56px; padding: 0; }
     .lb-stage { inset: 72px 0 calc(80px + env(safe-area-inset-bottom)); }
     .lb-stage img { width: min(100vw - 16px, (var(--h) - 160px) * 1.6); border-radius: 6px; }
     .lb-prev, .lb-next { top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); }
     .lb-cap { bottom: env(safe-area-inset-bottom); height: 80px; flex-direction: column; gap: 2px; }
     .wa-float .num { display: none; }
+  }
+  @media (max-width: 350px) {
+    .cmp { font-size: 14px; }
+    .cmp th, .cmp td { padding: 11px 4px; }
+    .cmp tbody th { padding-inline-start: 12px; }
+    .cmp small { font-size: 11px; }
   }
 </style>
 </head>
@@ -263,10 +275,10 @@
     <h2 id="features-h" data-t="featuresTitle">Fonctions</h2>
     <div class="feats">
       <article class="feat">
-        <a class="pic" href="/img/relay-1600.webp" target="_blank"><img src="/img/relay-800.webp" srcset="/img/relay-800.webp 800w, /img/relay-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Relais et contacteurs" data-label="f1" loading="lazy" decoding="async"></a>
+        <a class="pic" href="/img/relay-1600.webp" target="_blank"><img src="/img/relay-800.webp" srcset="/img/relay-800.webp 800w, /img/relay-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Circuits de commande classiques" data-label="f1" loading="lazy" decoding="async"></a>
         <div class="feat-text">
-          <h3><span data-t="f1">Relais et contacteurs</span></h3>
-          <p data-t="f1d">Dessinez le circuit et testez-le en direct.</p>
+          <h3><span data-t="f1">Circuits de commande classiques</span></h3>
+          <p data-t="f1d">Dessinez et testez vos circuits en direct.</p>
         </div>
       </article>
       <article class="feat">
@@ -274,6 +286,13 @@
         <div class="feat-text">
           <h3><span data-t="f2">Programmation PLC</span></h3>
           <p data-t="f2d">Ladder, avec chargement simulé dans l'automate.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/vfd-1600.webp" target="_blank"><img src="/img/vfd-800.webp" srcset="/img/vfd-800.webp 800w, /img/vfd-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="800" height="500" alt="Commande + programmation VFD" data-label="f10" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f10">Commande + programmation VFD</span> <span class="badge" dir="ltr">Pro</span></h3>
+          <p data-t="f10d">Démarrez, réglez et programmez le variateur.</p>
         </div>
       </article>
       <article class="feat">
@@ -328,19 +347,22 @@
     </div>
   </section>
 
-  <!-- True for the program's own locks (its src/edition.ts). "Full": the free edition has a part of it (3 PLC networks, 1 cylinder, 12 of 32 lessons). -->
+  <!-- True for the program's own locks (its src/edition.ts, src/config/edition.json and the "pro" of each lesson file), checked for 1.6.0.
+       Classic control: timers, phase relays, motor / RCD breakers, 3-position selectors, limit switches and more are Pro. PLC: CPU 1211C and 3 networks are free.
+       VFD: all of it is Pro. Pneumatics: 1 cylinder and hand valves are free. Lessons: free 7 of 10 classic, 3 of 9 PLC, 2 of 6 pneumatics, 0 of 7 VFD. -->
   <section class="narrow" id="compare" aria-labelledby="compare-h">
     <h2 id="compare-h" data-t="compareTitle">Gratuit ou Pro</h2>
     <table class="cmp">
       <thead><tr><td></td><th scope="col" data-t="colFree">Gratuit</th><th scope="col">Pro</th></tr></thead>
       <tbody>
-        <tr><th scope="row" data-t="r1">Circuits à relais</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r2">Labos</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r3">Enregistrer / PDF</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r4">PLC complet</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r5">Pneumatique complète</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r6">Toutes les leçons</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
-        <tr><th scope="row" data-t="r7">Certificats</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r1">Commande classique</th><td data-t="basic">De base</td><td class="full" data-t="full">Complet</td></tr>
+        <tr><th scope="row" data-t="r2">Programmation PLC</th><td data-t="freePlc">3 réseaux</td><td class="full" data-t="full">Complet</td></tr>
+        <tr><th scope="row" data-t="r3">Commande VFD</th><td><span class="n">✗</span></td><td class="full" data-t="full">Complet</td></tr>
+        <tr><th scope="row" data-t="r4">Pneumatique</th><td data-t="freePneu">1 vérin</td><td class="full" data-t="full">Complet</td></tr>
+        <tr><th scope="row" data-t="r5">Leçons</th><td data-t="freeLessons"><b>12</b><small>7 classique<br>3 PLC<br>2 pneumatique<br>0 VFD</small></td><td class="full" data-t="allLessons"><b>Les 32</b><small>10 classique<br>9 PLC<br>6 pneumatique<br>7 VFD</small></td></tr>
+        <tr><th scope="row" data-t="r6">Labos</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r7">Enregistrer / PDF</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r8">Certificats</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
       </tbody>
     </table>
     <a class="pro-btn" id="get-pro" href="https://wa.me/9647878438558?text=Bonjour%2C%20je%20souhaite%20m'abonner%20%C3%A0%20la%20version%20Pro%20de%20Ctrl%20SIMU." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M8.6 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7s1.5-.6 1.7-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.5z"/></svg><span data-t="getPro">Obtenir Pro</span></a>
@@ -566,10 +588,12 @@
       m6: "كورس أجهزة القياس الكهربائية",
       videoPlay: "تشغيل الفيديو التعريفي",
       featuresTitle: "المميزات",
-      f1: "الريليه والكونتاكتور",
-      f1d: "ارسم الدائرة وشغّلها مباشرة.",
+      f1: "دوائر الكلاسيك كنترول",
+      f1d: "ارسم دوائر التحكم وشغّلها مباشرة.",
       f2: "برمجة PLC",
       f2d: 'برنامج سلم، ومحاكاة التحميل إلى الـ <bdi dir="ltr">PLC</bdi>.',
+      f10: 'تشغيل وبرمجة الـ <bdi dir="ltr">VFD</bdi>',
+      f10d: "شغّل مغيّر السرعة واضبطه وبرمجه.",
       f3: "النيوماتيك",
       f3d: "أسطوانات وصمامات وتحكم كهروهوائي.",
       f4: "المختبرات",
@@ -589,13 +613,20 @@
       lbNext: "الصورة التالية",
       compareTitle: 'مجاني أم <bdi dir="ltr">Pro</bdi>؟',
       colFree: "مجاني",
-      r1: "دوائر الريليه",
-      r2: "المختبرات",
-      r3: 'الحفظ و <bdi dir="ltr">PDF</bdi>',
-      r4: '<bdi dir="ltr">PLC</bdi> كامل',
-      r5: "نيوماتيك كامل",
-      r6: "كل الدروس",
-      r7: "الشهادات",
+      r1: "دوائر الكلاسيك كنترول",
+      r2: 'برمجة <bdi dir="ltr">PLC</bdi>',
+      r3: 'تشغيل وبرمجة <bdi dir="ltr">VFD</bdi>',
+      r4: "النيوماتيك",
+      r5: "الدروس",
+      r6: "المختبرات",
+      r7: 'الحفظ و <bdi dir="ltr">PDF</bdi>',
+      r8: "الشهادات",
+      basic: "أساسي",
+      full: "كامل",
+      freePlc: "3 شبكات",
+      freePneu: "أسطوانة واحدة",
+      freeLessons: '<b>12</b><small>7 كلاسيك<br>3 <bdi dir="ltr">PLC</bdi><br>2 نيوماتيك<br>0 <bdi dir="ltr">VFD</bdi></small>',
+      allLessons: '<b>كل الـ 32</b><small>10 كلاسيك<br>9 <bdi dir="ltr">PLC</bdi><br>6 نيوماتيك<br>7 <bdi dir="ltr">VFD</bdi></small>',
       waPro: "مرحباً، أريد الاشتراك في نسخة Pro لبرنامج Ctrl SIMU.",
       faqTitle: "أسئلة شائعة",
       q1t: "ظهر تحذير من ويندوز؟",
@@ -647,10 +678,12 @@
       m6: "Electrical Measuring Instruments",
       videoPlay: "Play the intro video (in Arabic)",
       featuresTitle: "Features",
-      f1: "Relays and contactors",
-      f1d: "Draw the circuit and run it live.",
+      f1: "Classic control circuits",
+      f1d: "Draw and run control circuits live.",
       f2: "PLC programming",
       f2d: "Ladder logic, with simulated Download to PLC.",
+      f10: "VFD control & programming",
+      f10d: "Run, set and program the inverter.",
       f3: "Pneumatics",
       f3d: "Cylinders, valves and electro-pneumatics.",
       f4: "Labs",
@@ -670,13 +703,20 @@
       lbNext: "Next picture",
       compareTitle: "Free vs Pro",
       colFree: "Free",
-      r1: "Relay circuits",
-      r2: "Labs",
-      r3: "Save / PDF",
-      r4: "Full PLC",
-      r5: "Full pneumatics",
-      r6: "All lessons",
-      r7: "Certificates",
+      r1: "Classic control circuits",
+      r2: "PLC programming",
+      r3: "VFD control",
+      r4: "Pneumatics",
+      r5: "Lessons",
+      r6: "Labs",
+      r7: "Save / PDF",
+      r8: "Certificates",
+      basic: "Basic",
+      full: "Full",
+      freePlc: "3 networks",
+      freePneu: "1 cylinder",
+      freeLessons: "<b>12</b><small>7 classic<br>3 PLC<br>2 pneumatics<br>0 VFD</small>",
+      allLessons: "<b>All 32</b><small>10 classic<br>9 PLC<br>6 pneumatics<br>7 VFD</small>",
       waPro: "Hello, I would like to subscribe to the Pro version of Ctrl SIMU.",
       faqTitle: "Frequently asked questions",
       q1t: "Windows shows a warning?",
@@ -728,10 +768,12 @@
       m6: "Elektriska mätinstrument",
       videoPlay: "Spela introduktionsvideon (på arabiska)",
       featuresTitle: "Funktioner",
-      f1: "Reläer och kontaktorer",
-      f1d: "Rita kretsen och kör den direkt.",
+      f1: "Klassiska styrkretsar",
+      f1d: "Rita och kör styrkretsar direkt.",
       f2: "PLC-programmering",
       f2d: "Ladder, med simulerad nedladdning till PLC.",
+      f10: "VFD-styrning + programmering",
+      f10d: "Kör, ställ in och programmera omriktaren.",
       f3: "Pneumatik",
       f3d: "Cylindrar, ventiler och elektropneumatik.",
       f4: "Labbar",
@@ -751,13 +793,20 @@
       lbNext: "Nästa bild",
       compareTitle: "Gratis eller Pro",
       colFree: "Gratis",
-      r1: "Reläkretsar",
-      r2: "Labbar",
-      r3: "Spara / PDF",
-      r4: "Komplett PLC",
-      r5: "Komplett pneumatik",
-      r6: "Alla lektioner",
-      r7: "Kursintyg",
+      r1: "Klassiska styrkretsar",
+      r2: "PLC-programmering",
+      r3: "VFD-styrning",
+      r4: "Pneumatik",
+      r5: "Lektioner",
+      r6: "Labbar",
+      r7: "Spara / PDF",
+      r8: "Kursintyg",
+      basic: "Bas",
+      full: "Komplett",
+      freePlc: "3 nätverk",
+      freePneu: "1 cylinder",
+      freeLessons: "<b>12</b><small>7 klassisk<br>3 PLC<br>2 pneumatik<br>0 VFD</small>",
+      allLessons: "<b>Alla 32</b><small>10 klassisk<br>9 PLC<br>6 pneumatik<br>7 VFD</small>",
       waPro: "Hej, jag vill prenumerera på Pro-versionen av Ctrl SIMU.",
       faqTitle: "Vanliga frågor",
       q1t: "Varnar Windows?",
@@ -809,10 +858,12 @@
       m6: "Appareils de mesure électriques",
       videoPlay: "Lire la vidéo de présentation (en arabe)",
       featuresTitle: "Fonctions",
-      f1: "Relais et contacteurs",
-      f1d: "Dessinez le circuit et testez-le en direct.",
+      f1: "Circuits de commande classiques",
+      f1d: "Dessinez et testez vos circuits en direct.",
       f2: "Programmation PLC",
       f2d: "Ladder, avec chargement simulé dans l'automate.",
+      f10: "Commande + programmation VFD",
+      f10d: "Démarrez, réglez et programmez le variateur.",
       f3: "Pneumatique",
       f3d: "Vérins, distributeurs et électropneumatique.",
       f4: "Labos",
@@ -832,13 +883,20 @@
       lbNext: "Image suivante",
       compareTitle: "Gratuit ou Pro",
       colFree: "Gratuit",
-      r1: "Circuits à relais",
-      r2: "Labos",
-      r3: "Enregistrer / PDF",
-      r4: "PLC complet",
-      r5: "Pneumatique complète",
-      r6: "Toutes les leçons",
-      r7: "Certificats",
+      r1: "Commande classique",
+      r2: "Programmation PLC",
+      r3: "Commande VFD",
+      r4: "Pneumatique",
+      r5: "Leçons",
+      r6: "Labos",
+      r7: "Enregistrer / PDF",
+      r8: "Certificats",
+      basic: "De base",
+      full: "Complet",
+      freePlc: "3 réseaux",
+      freePneu: "1 vérin",
+      freeLessons: "<b>12</b><small>7 classique<br>3 PLC<br>2 pneumatique<br>0 VFD</small>",
+      allLessons: "<b>Les 32</b><small>10 classique<br>9 PLC<br>6 pneumatique<br>7 VFD</small>",
       waPro: "Bonjour, je souhaite m'abonner à la version Pro de Ctrl SIMU.",
       faqTitle: "Questions fréquentes",
       q1t: "Windows affiche un avertissement&nbsp;?",

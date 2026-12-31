@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Pick the language before the page paints: a manual choice wins, then the device / browser
+  // The pages /ar/, /en/, /sv/ and /fr/ (data-page-lang, made by tools/build.mjs) always keep their own language.
+  // The main address picks the language before the page paints: a manual choice wins, then the device / browser
   // languages (any "ar…" → Arabic, else the first of English / Swedish / French), otherwise English.
   (function () {
-    var lang = null;
-    try { lang = localStorage.getItem("ccs-lang"); } catch (e) {}
+    var lang = document.documentElement.getAttribute("data-page-lang");
+    if (!lang) try { lang = localStorage.getItem("ccs-lang"); } catch (e) {}
     if (!/^(ar|en|sv|fr)$/.test(lang || "")) {
       var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
       var codes = [];
@@ -19,14 +20,30 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   })();
 </script>
-<title>Ctrl SIMU - تحميل</title>
-<meta name="description" content="حمّل Ctrl SIMU من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب.">
+<title>محاكي دوائر التحكم و PLC والنيوماتيك | Ctrl SIMU</title>
+<meta name="description" content="حمّل Ctrl SIMU لويندوز من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب. مجاني للتجربة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ctrl SIMU">
 <meta property="og:title" content="Ctrl SIMU">
-<meta property="og:description" content="محاكي دوائر التحكم - تقنيات الهيتي · Control Circuit Simulator - Taqniyat Al-Hiti">
+<meta property="og:description" content="محاكي دوائر التحكم و PLC والنيوماتيك لويندوز - تقنيات الهيتي · Control circuit, PLC &amp; pneumatics simulator for Windows">
 <meta property="og:url" content="https://ctrlsimu.com/">
-<meta property="og:image" content="https://ctrlsimu.com/logo.png">
+<meta property="og:image" content="https://ctrlsimu.com/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ctrl SIMU">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="sv_SE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ctrlsimu.com/">
-<link rel="icon" href="logo.png">
+<link rel="alternate" hreflang="ar" href="https://ctrlsimu.com/ar/">
+<link rel="alternate" hreflang="en" href="https://ctrlsimu.com/en/">
+<link rel="alternate" hreflang="sv" href="https://ctrlsimu.com/sv/">
+<link rel="alternate" hreflang="fr" href="https://ctrlsimu.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://ctrlsimu.com/">
+<link rel="icon" href="/logo.png">
 <style>
   :root {
     --brown: #45332D;
@@ -49,58 +66,110 @@
     font: 16px/1.7 "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
   }
   a { color: inherit; }
-  .hero { position: relative; background: var(--brown); color: #f5efe9; padding: 48px 16px 40px; text-align: center; }
+  bdi { unicode-bidi: isolate; }
+  .wrap { max-width: 1112px; margin: 0 auto; padding: 0 16px; }
+  section { margin-top: 96px; scroll-margin-top: 24px; }
+  section.narrow { max-width: 600px; margin-inline: auto; }
+  h2 { margin: 0 0 32px; font-size: 32px; line-height: 1.3; color: var(--brown); text-align: center; }
+  .name-color { color: var(--name-on-light); }
+  .hero .name-color { color: var(--name-on-dark); }
+
+  .hero { position: relative; background: var(--brown); color: #f5efe9; padding: 72px 16px 64px; text-align: center; }
   .lang-switch {
     position: absolute; top: 12px; inset-inline-end: 12px; display: inline-flex; padding: 2px; gap: 2px;
     border-radius: 999px; background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.18);
   }
-  .lang-switch button {
-    border: 0; background: transparent; color: #f5efe9; font: inherit; font-size: 14px; line-height: 1;
-    padding: 7px 12px; border-radius: 999px; cursor: pointer; min-height: 32px;
+  .lang-switch a {
+    display: inline-flex; align-items: center; color: #f5efe9; font-size: 14px; line-height: 1; text-decoration: none;
+    padding: 7px 12px; border-radius: 999px; min-height: 32px;
   }
-  .lang-switch button[aria-pressed="true"] { background: var(--green); color: var(--brown); font-weight: 700; }
-  .lang-switch button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  .logo { width: 112px; height: 112px; border-radius: 22px; box-shadow: 0 6px 22px rgba(0,0,0,.35); display: block; margin: 0 auto 18px; }
-  h1 { margin: 0; font-size: clamp(22px, 5.4vw, 34px); line-height: 1.35; }
-  .name-color { color: var(--name-on-light); }
-  .hero .name-color { color: var(--name-on-dark); }
-  .sub { display: block; font-size: clamp(14px, 3.6vw, 20px); font-weight: 500; color: #e8ddd4; margin-top: 4px; }
-  .lead { max-width: 560px; margin: 14px auto 0; color: #e8ddd4; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(69,51,45,.10); padding: 26px 22px; margin: 24px auto 22px; text-align: center;
-  }
+  .lang-switch a[aria-current] { background: var(--green); color: var(--brown); font-weight: 700; }
+  h1 { margin: 0; display: flex; align-items: center; justify-content: center; gap: 16px; direction: ltr; font-size: clamp(38px, 6vw, 54px); line-height: 1.2; }
+  .logo { width: 64px; height: 64px; border-radius: 14px; }
+  .lead { margin: 14px auto 28px; font-size: 20px; line-height: 1.5; color: #e8ddd4; text-wrap: balance; }
   .dl {
     display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    width: 100%; max-width: 440px; min-height: 64px; padding: 14px 22px;
-    background: var(--green); color: var(--brown); border: 2px solid var(--green-dark); border-radius: 14px;
-    font-size: clamp(19px, 4.8vw, 23px); font-weight: 700; text-decoration: none;
-    box-shadow: 0 6px 0 var(--green-dark); transition: transform .08s, box-shadow .08s, background .15s;
+    width: 100%; max-width: 380px; min-height: 68px; padding: 14px 22px;
+    background: var(--green); color: var(--brown); border-radius: 16px;
+    font-size: 24px; font-weight: 700; text-decoration: none; transition: background .15s;
   }
-  .dl:hover { background: #d3e785; }
-  .dl:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--green-dark); }
+  .dl:hover { background: #d9eb92; }
   .dl svg { flex: none; }
-  .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .downloads { margin: 10px auto 0; display: flex; width: max-content; max-width: 100%; height: 26px; border-radius: 999px; overflow: hidden; border: 1px solid #dfe9b8; }
-  .downloads .dl-label { display: flex; align-items: center; padding: 0 12px; background: var(--brown); color: #f5efe9; font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .downloads .dl-num { display: flex; align-items: center; padding: 0 12px; background: var(--green); color: var(--brown); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; direction: ltr; min-width: 36px; justify-content: center; }
-  .downloads + .downloads { margin-top: 8px; }
-  .downloads .dl-num.community { direction: inherit; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; background: var(--green-tint); border: 1px solid #dfe9b8; font-size: 14px; color: #3f4a1a; }
-  .chip b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
-  .small { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-  section.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin: 0 auto 22px; }
-  h2 { margin: 0 0 10px; font-size: 19px; color: var(--brown); }
-  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
-  ol.steps li { counter-increment: s; position: relative; padding-inline-start: 40px; margin: 10px 0; }
-  ol.steps li::before {
-    content: counter(s); position: absolute; inset-inline-start: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--brown); color: var(--green); font-weight: 700; display: grid; place-items: center; font-size: 15px;
+  .video { position: relative; display: block; max-width: 800px; margin: 44px auto 0; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .video img, .video iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .video .play { position: absolute; inset: 0; margin: auto; width: 88px; height: 62px; border-radius: 18px; background: #e62117; display: grid; place-items: center; box-shadow: 0 4px 18px rgba(0,0,0,.45); transition: background .15s; }
+  .video:hover .play { background: #c51a11; }
+
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+  .chip, .downloads { height: 32px; font-size: 14px; border: 1px solid #dfe9b8; border-radius: 999px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; background: var(--green-tint); color: #3f4a1a; }
+  .downloads { display: inline-flex; overflow: hidden; }
+  .dl-label, .dl-num { display: flex; align-items: center; padding: 0 12px; font-weight: 600; white-space: nowrap; }
+  .dl-label { background: var(--brown); color: #f5efe9; }
+  .dl-num { background: var(--green); color: var(--brown); font-weight: 700; direction: ltr; }
+  .dl-num, .num, .chip b { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+  .feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+  .feat .pic { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(69,51,45,.12); }
+  .feat img { display: block; width: 100%; height: auto; transition: transform .3s; }
+  .feat .pic:hover img { transform: scale(1.03); }
+  .feat-text { padding: 18px 4px 0; text-align: center; }
+  .feat h3 { margin: 0; font-size: 22px; line-height: 1.4; color: var(--brown); }
+  .feat p { margin: 4px 0 0; color: var(--muted); }
+  .badge { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--brown); color: var(--green); font-size: 12px; font-weight: 700; line-height: 1.7; vertical-align: 3px; }
+  @media (min-width: 701px) {
+    /* the last card alone in its row: in the middle */
+    .feat:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 20px); margin: 0 auto; }
   }
-  .kbd { display: inline-block; padding: 0 8px; border-radius: 6px; background: #f1ece6; border: 1px solid var(--line); font-weight: 600; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
-  .q { direction: ltr; unicode-bidi: isolate; }
-  .social { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+
+  .cmp { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 34px rgba(69,51,45,.10); font-size: 17px; }
+  .cmp th, .cmp td { padding: 13px 12px; text-align: center; font-weight: 600; }
+  .cmp tbody tr { border-top: 1px solid var(--line); }
+  .cmp thead { background: var(--brown); color: #f5efe9; }
+  .cmp thead th { font-weight: 700; width: 25%; }
+  .cmp thead th:last-child { color: var(--green); }
+  .cmp tbody th { text-align: start; padding-inline-start: 24px; }
+  .y, .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-weight: 700; line-height: 1; }
+  .y { background: var(--green); color: var(--brown); }
+  .n { background: #fbe3e0; color: #c0271b; }
+  .pro-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: max-content; min-width: 240px; min-height: 58px; margin: 32px auto 0; padding: 10px 32px; border-radius: 16px; background: #1fa855; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+  .pro-btn:hover { filter: brightness(1.08); }
+
+  .faq { background: var(--card); border-radius: 18px; box-shadow: 0 12px 34px rgba(69,51,45,.10); padding: 6px 24px; }
+  .faq details + details { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; font-size: 17px; font-weight: 600; color: var(--brown); }
+  .faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--green-tint); color: #5d7a12; font-size: 20px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin: 0 0 18px; line-height: 1.9; color: var(--muted); }
+  .kbd { display: inline-block; padding: 0 8px; line-height: 1.6; border-radius: 6px; background: #f1ece6; border: 1px solid var(--line); color: var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+
+  .stats { margin: -22px 0 24px; text-align: center; color: var(--muted); }
+  .channel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 28px; }
+  .subs { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fdeceb; border: 1px solid #f5c6c2; color: #8f130c; font-size: 15px; }
+  .subs svg, .subscribe svg { flex: none; }
+  .subscribe { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 20px; border-radius: 12px; background: #d91a10; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .subscribe:hover { background: #b9150d; }
+  .courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .course { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); scroll-margin-top: 24px; transition: box-shadow .5s; }
+  .course:hover { border-color: var(--green-dark); }
+  .course.ours { border: 2px solid var(--green-dark); background: var(--green-tint); padding: 15px; }
+  .course .badge { margin-bottom: 4px; vertical-align: 0; }
+  .course.lit { box-shadow: 0 0 0 3px var(--green-dark), 0 0 18px 4px rgba(143,174,44,.5); }
+  .course-text { flex: 1; min-width: 0; }
+  .course h3 { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  .course .count { display: block; font-size: 13px; color: var(--muted); }
+  .watch { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border-radius: 10px; background: var(--brown); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .watch::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* the whole card opens the playlist */
+  .course:hover .watch { background: #5c463e; }
+  .more { margin-top: 24px; }
+  .more summary { width: max-content; margin: 0 auto; padding: 10px 26px; border-radius: 12px; border: 2px solid var(--brown); color: var(--brown); font-weight: 700; }
+  .more summary::after { content: " ↓"; }
+  .more[open] summary { margin-bottom: 24px; }
+  .more[open] summary::after { content: " ↑"; }
+
+  .social { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   .soc {
     display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 12px;
     border-radius: 12px; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
@@ -111,127 +180,157 @@
   .soc .num { white-space: nowrap; font-size: 14px; line-height: 1.4; }
   .yt { background: #e62117; } .tg { background: #229ed9; } .wa { background: #1fa855; }
   .ig { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); } .tt { background: #111; } .fb { background: #1877f2; }
-  .teaser { text-align: center; padding: 14px 18px 16px; background: #fffdfb; border: 1px solid var(--line); border-radius: 16px; margin: 0 auto 22px; }
-  .teaser h2 { margin: 0 0 8px; }
-  .teaser-bar { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 440px; margin: 0 auto; min-height: 44px; padding: 6px 14px; border-radius: 10px; background: #e62117; color: #fff; font-size: 17px; line-height: 1.3; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s, transform .08s; }
-  .teaser-bar svg { flex: none; }
-  .teaser-bar .bar-text { flex: 1; min-width: 0; }
-  .teaser-bar:hover { background: #c51a11; }
-  .teaser-bar:active { background: #a8140c; transform: translateY(1px); }
-  .teaser-stats { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
-  .quick { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .quick a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 14px; border-radius: 999px; background: var(--green-tint); border: 1px solid #dfe9b8; color: #3f4a1a; font-size: 14px; font-weight: 600; text-decoration: none; }
-  .quick a:hover { border-color: var(--green-dark); }
-  .see-all { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 16px; border-radius: 10px; color: var(--brown); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--green-dark); text-underline-offset: 5px; }
-  .see-all:hover { background: var(--green-tint); }
-  .teaser-bar:focus-visible, .quick a:focus-visible, .see-all:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
-  #courses { scroll-margin-top: 12px; }
-  .course[data-group] { scroll-margin-top: 16px; transition: box-shadow .5s; }
-  .course.lit { box-shadow: 0 0 0 3px var(--green-dark), 0 0 18px 4px rgba(143,174,44,.5); }
-  @media (prefers-reduced-motion: reduce) { .course[data-group] { transition: none; } .course.lit { box-shadow: 0 0 0 3px var(--green-dark); } }
+  /* WhatsApp in the bottom corner: with the number on a wide screen, the round button alone on a phone. */
+  .wa-float { position: fixed; z-index: 5; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); min-height: 52px; padding: 8px 18px 8px 14px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.28); direction: ltr; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 72px 16px 88px; }
+
+  .dl:focus-visible, .lang-switch a:focus-visible, .video:focus-visible, .pic:focus-visible, .pro-btn:focus-visible, summary:focus-visible, .soc:focus-visible, .watch:focus-visible, .subscribe:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  .channel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
-  .subs { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fdeceb; border: 1px solid #f5c6c2; color: #8f130c; font-size: 15px; }
-  .subs svg, .subscribe svg { flex: none; }
-  .subscribe { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 20px; border-radius: 12px; background: #d91a10; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; }
-  .subscribe:hover { background: #b9150d; }
-  .courses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .course { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdfb; }
-  .course:hover { border-color: var(--green-dark); }
-  .course.ours { border: 2px solid var(--green-dark); background: var(--green-tint); padding: 11px 13px; }
-  .course-text { flex: 1; min-width: 0; }
-  .course:last-child:nth-child(odd) { grid-column: 1 / -1; } /* no gap beside an odd last card */
-  .more-title { margin: 22px 0 10px; font-size: 16px; color: var(--brown); }
-  .course h3, .course h4 { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
-  .course .count { display: block; font-size: 13px; color: var(--muted); }
-  .badge { display: inline-block; margin-bottom: 4px; padding: 1px 10px; border-radius: 999px; background: var(--brown); color: var(--green); font-size: 12px; font-weight: 700; }
-  .watch { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border-radius: 10px; background: var(--brown); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
-  .watch::after { content: ""; position: absolute; inset: 0; border-radius: 12px; } /* the whole card opens the playlist */
-  .course:hover .watch { background: #5c463e; }
-  .watch:focus-visible, .subscribe:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 2px; }
-  bdi { unicode-bidi: isolate; }
-  .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
-  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 16px 32px; }
-  @media (max-width: 480px) {
-    .hero { padding: 54px 16px 34px; }
-    .card { margin-top: 18px; }
-    .card, section.box { padding: 18px 16px; border-radius: 14px; }
-    .logo { width: 80px; height: 80px; margin-bottom: 12px; }
-    .hero { padding-top: 62px; padding-bottom: 22px; }
-    .lead { margin-top: 10px; }
-    .card { margin-top: 14px; margin-bottom: 14px; }
-    .lang-switch button { padding: 7px 10px; }
-    .channel { gap: 8px; }
-    .subs { padding: 6px 10px; gap: 6px; font-size: 14px; }
-    .subscribe { padding: 6px 10px; gap: 6px; font-size: 15px; }
-    .channel svg { width: 18px; height: 18px; }
-  }
-  @media (max-width: 640px) {
-    .courses { grid-template-columns: minmax(0, 1fr); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 960px) { .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    section { margin-top: 64px; }
+    h2 { font-size: 26px; margin-bottom: 24px; }
+    .hero { padding: 72px 16px 36px; }
+    .lang-switch a { padding: 7px 10px; }
+    .logo { width: 52px; height: 52px; }
+    .lead { font-size: 18px; margin: 12px auto 22px; }
+    .video { margin-top: 28px; border-radius: 14px; }
+    .video .play { width: 72px; height: 52px; }
+    .facts { gap: 8px; margin-top: 22px; }
+    .feats { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .feat-text { padding-top: 14px; }
+    .feat h3 { font-size: 20px; }
+    .courses { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .faq { padding: 4px 18px; }
+    .faq p { font-size: 15px; }
+    .stats { margin-top: -14px; }
+    .cmp tbody th { padding-inline-start: 18px; }
+    .wa-float { width: 56px; height: 56px; padding: 0; }
+    .wa-float .num { display: none; }
   }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="lang-switch" role="group" aria-label="Language / اللغة">
-    <button type="button" data-lang="ar" lang="ar">العربية</button>
-    <button type="button" data-lang="en" lang="en">English</button>
-    <button type="button" data-lang="sv" lang="sv">Svenska</button>
-    <button type="button" data-lang="fr" lang="fr">Français</button>
+    <a href="/ar/" data-lang="ar" lang="ar" hreflang="ar" aria-current="true">العربية</a>
+    <a href="/en/" data-lang="en" lang="en" hreflang="en">English</a>
+    <a href="/sv/" data-lang="sv" lang="sv" hreflang="sv">Svenska</a>
+    <a href="/fr/" data-lang="fr" lang="fr" hreflang="fr">Français</a>
   </div>
-  <img class="logo" src="logo.png" alt="" width="112" height="112">
-  <h1><span data-t="name" dir="ltr">Ctrl <span class="name-color">SIMU</span></span><span class="sub" data-t="sub">محاكي دوائر التحكم - تقنيات الهيتي</span></h1>
-  <p class="lead" data-t="lead">ارسم دوائر السيطرة الكهربائية وشغّلها مباشرة على الحاسوب: مفاتيح تشغيل وإطفاء، كونتاكتورات، مؤقتات، أوفرلود، لمبات، محركات و PLC. من قناة تقنيات الهيتي.</p>
+  <h1><img class="logo" src="/logo.png" alt="شعار قناة تقنيات الهيتي" width="64" height="64"><span data-t="name" dir="ltr">Ctrl <span class="name-color">SIMU</span></span></h1>
+  <p class="lead" data-t="lead">ارسم دوائر الكهرباء و <bdi dir="ltr">PLC</bdi> والنيوماتيك وشغّلها مباشرة.</p>
+  <a class="dl" id="download" href="https://github.com/techalheety/circuit-simulator-updates/releases/latest/download/ControlCircuitSimulator-Setup.exe">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+    <span data-t="download">تحميل البرنامج</span>
+  </a>
+  <!-- Only a picture until it is pressed; then the YouTube player takes its place (script below). -->
+  <a class="video" id="video" href="https://www.youtube.com/watch?v=SUVPP9WVbdc" data-video="SUVPP9WVbdc" data-label="videoPlay" aria-label="تشغيل الفيديو التعريفي">
+    <img src="/img/video-640.webp" srcset="/img/video-640.webp 640w, /img/video-960.webp 960w" sizes="(max-width: 832px) calc(100vw - 32px), 800px" width="960" height="540" alt="" decoding="async">
+    <span class="play" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>
+  </a>
 </header>
 
 <main class="wrap">
-  <div class="card">
-    <a class="dl" id="download" href="https://github.com/techalheety/circuit-simulator-updates/releases/latest/download/ControlCircuitSimulator-Setup.exe">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-      <span data-t="download">تحميل البرنامج</span>
-    </a>
-    <div class="meta">
-      <span class="chip"><span data-t="version">الإصدار</span> <b id="ver">1.4.6</b></span>
-      <span class="chip" data-t="windows">ويندوز 10 / 11 (64 بت)</span>
-    </div>
-    <div class="downloads"><span class="dl-label" data-t="downloads">عدد التحميلات</span><span class="dl-num" id="dl-count">4,752</span></div>
-    <div class="downloads"><span class="dl-label" data-t="learners">المستفيدون من الكورسات</span><span class="dl-num community" data-community><span>أكثر من <bdi dir="ltr">97</bdi> ألف</span></span></div>
-    <p class="small" data-t="free">مجاني للتجربة، والتحديثات تصل تلقائياً داخل البرنامج.</p>
+  <div class="facts">
+    <span class="chip"><span data-t="version">الإصدار</span> <b id="ver">1.6.0</b></span>
+    <span class="chip" data-t="windows">ويندوز 10 / 11</span>
+    <span class="downloads"><span class="dl-label" data-t="downloads">عدد التحميلات</span><span class="dl-num" id="dl-count">7,974</span></span>
   </div>
 
-  <section class="teaser" aria-labelledby="teaser-h">
-    <h2 id="teaser-h"><a class="teaser-bar" href="#courses" aria-label="تعلّم مجاناً مع كورساتنا - شوف كل الكورسات">
-      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#e62117" d="M9.8 15.1V8.9l5.4 3.1z"/></svg>
-      <span class="bar-text" data-t="teaserTitle">تعلّم مجاناً مع كورساتنا</span>
-      <span aria-hidden="true">↓</span></a></h2>
-    <p class="teaser-stats" id="course-stats"><bdi dir="ltr">17</bdi> كورس • أكثر من <bdi dir="ltr">600</bdi> فيديو على القناة</p>
-    <!-- Each chip goes to the first card of its group (the id) and lights up every card with that data-group. -->
-    <ul class="quick">
-      <li><a href="#classic" data-t="q1">كلاسيك كنترول</a></li>
-      <li><a href="#plc" data-t="q2"><bdi dir="ltr">PLC</bdi></a></li>
-      <li><a href="#autocad" data-t="q3"><bdi dir="ltr">AutoCAD Electrical</bdi></a></li>
-      <li><a href="#scada" data-t="q4">سكادا</a></li>
-    </ul>
-    <a class="see-all" href="#courses"><span data-t="seeAll">شوف كل الكورسات</span> <span aria-hidden="true">↓</span></a>
+  <section id="features" aria-labelledby="features-h">
+    <h2 id="features-h" data-t="featuresTitle">المميزات</h2>
+    <div class="feats">
+      <article class="feat">
+        <a class="pic" href="/img/relay-1280.webp" target="_blank"><img src="/img/relay-640.webp" srcset="/img/relay-640.webp 640w, /img/relay-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="الريليه والكونتاكتور" data-label="f1" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f1">الريليه والكونتاكتور</span></h3>
+          <p data-t="f1d">ارسم الدائرة وشغّلها مباشرة.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/plc-1280.webp" target="_blank"><img src="/img/plc-640.webp" srcset="/img/plc-640.webp 640w, /img/plc-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="برمجة PLC" data-label="f2" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f2">برمجة PLC</span></h3>
+          <p data-t="f2d">برنامج سلم، ومحاكاة التحميل إلى الـ <bdi dir="ltr">PLC</bdi>.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/pneumatics-1280.webp" target="_blank"><img src="/img/pneumatics-640.webp" srcset="/img/pneumatics-640.webp 640w, /img/pneumatics-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="النيوماتيك" data-label="f3" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f3">النيوماتيك</span></h3>
+          <p data-t="f3d">أسطوانات وصمامات وتحكم كهروهوائي.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/labs-1280.webp" target="_blank"><img src="/img/labs-640.webp" srcset="/img/labs-640.webp 640w, /img/labs-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="المختبرات" data-label="f4" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f4">المختبرات</span></h3>
+          <p data-t="f4d">دائرتك تشغّل مصنعاً صغيراً متحركاً.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/trend-1280.webp" target="_blank"><img src="/img/trend-640.webp" srcset="/img/trend-640.webp 640w, /img/trend-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="المنحنى ونموذج العملية" data-label="f5" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f5">المنحنى ونموذج العملية</span> <span class="badge" dir="ltr">Pro</span></h3>
+          <p data-t="f5d">شاهد الضغط والمستوى يتغيران مباشرة.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/realistic-1280.webp" target="_blank"><img src="/img/realistic-640.webp" srcset="/img/realistic-640.webp 640w, /img/realistic-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="العرض الواقعي" data-label="f6" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f6">العرض الواقعي</span> <span class="badge" dir="ltr">Pro</span></h3>
+          <p data-t="f6d">لوحة وقواطع ومحركات تعمل أمامك.</p>
+        </div>
+      </article>
+      <article class="feat">
+        <a class="pic" href="/img/lessons-1280.webp" target="_blank"><img src="/img/lessons-640.webp" srcset="/img/lessons-640.webp 640w, /img/lessons-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1112px) 48vw, 520px" width="640" height="400" alt="الدروس والشهادات" data-label="f7" loading="lazy" decoding="async"></a>
+        <div class="feat-text">
+          <h3><span data-t="f7">الدروس والشهادات</span></h3>
+          <p data-t="f7d">32 درساً في 4 دورات، مع شهادة مشاركة.</p>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <section class="box" aria-labelledby="warn-h">
-    <h2 id="warn-h" data-t="warnTitle">إذا ظهر تحذير من ويندوز أو المتصفح</h2>
-    <ol class="steps">
-      <li data-t="step1">في المتصفح (Edge / Chrome): اضغط على النقاط الثلاث بجانب الملف ثم <span class="kbd">Keep</span> (الاحتفاظ).</li>
-      <li data-t="step2">شغّل الملف. إذا ظهرت نافذة زرقاء <span class="q">"Windows protected your PC"</span> اضغط <span class="kbd">More info</span> (مزيد من المعلومات).</li>
-      <li data-t="step3">ثم اضغط <span class="kbd">Run anyway</span> (التشغيل على أي حال) وأكمل التثبيت.</li>
-    </ol>
-    <p class="small" data-t="warnWhy">يظهر هذا التحذير لأن البرنامج جديد وغير منتشر بعد، وهو آمن ومن المصدر الرسمي.</p>
+  <!-- True for the program's own locks (its src/edition.ts). "Full": the free edition has a part of it (3 PLC networks, 1 cylinder, 12 of 32 lessons). -->
+  <section class="narrow" id="compare" aria-labelledby="compare-h">
+    <h2 id="compare-h" data-t="compareTitle">مجاني أم <bdi dir="ltr">Pro</bdi>؟</h2>
+    <table class="cmp">
+      <thead><tr><td></td><th scope="col" data-t="colFree">مجاني</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row" data-t="r1">دوائر الريليه</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r2">المختبرات</th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r3">الحفظ و <bdi dir="ltr">PDF</bdi></th><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r4"><bdi dir="ltr">PLC</bdi> كامل</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r5">نيوماتيك كامل</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r6">كل الدروس</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+        <tr><th scope="row" data-t="r7">الشهادات</th><td><span class="n">✗</span></td><td><span class="y">✓</span></td></tr>
+      </tbody>
+    </table>
+    <a class="pro-btn" id="get-pro" href="https://wa.me/9647878438558?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%86%D8%B3%D8%AE%D8%A9%20Pro%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20Ctrl%20SIMU." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M8.6 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7s1.5-.6 1.7-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.5z"/></svg><span data-t="getPro">احصل على <bdi dir="ltr">Pro</bdi></span></a>
   </section>
 
-  <section class="box" id="courses" aria-labelledby="courses-h">
-    <h2 id="courses-h" data-t="coursesTitle">تعلّم مع كورساتنا</h2>
+  <section class="narrow" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h" data-t="faqTitle">أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary data-t="q1t">ظهر تحذير من ويندوز؟</summary><p data-t="a1">البرنامج آمن لكنه جديد. في المتصفح: <span class="kbd">⋯ Keep</span><br>وفي ويندوز: <span class="kbd">More info</span> ثم <span class="kbd">Run anyway</span></p></details>
+      <details><summary data-t="q2t">ما الفرق بين المجاني و Pro؟</summary><p data-t="a2">المجاني: 3 شبكات <bdi dir="ltr">PLC</bdi>، أسطوانة واحدة، 12 درساً.<br><bdi dir="ltr">Pro</bdi>: كل الميزات بدون هذه الحدود.</p></details>
+      <details><summary data-t="q3t">كيف أحصل على Pro؟</summary><p data-t="a3">جرّبه مجاناً 7 أيام من داخل البرنامج.<br>للاشتراك: «مساعدة» ← «خطط الاشتراك…»</p></details>
+      <details><summary data-t="q4t">كيف تصل التحديثات؟</summary><p data-t="a4">يخبرك البرنامج عند صدور إصدار جديد.<br>مشاريعك وتفعيلك تبقى كما هي.</p></details>
+      <details><summary data-t="q5t">ما متطلبات التشغيل؟</summary><p data-t="a5">ويندوز 10 أو 11 (64 بت).<br>يُثبَّت <bdi dir="ltr">WebView2</bdi> تلقائياً إذا لم يكن موجوداً.</p></details>
+    </div>
+  </section>
+
+  <section id="courses" aria-labelledby="courses-h">
+    <h2 id="courses-h" data-t="coursesTitle">كورساتنا</h2>
+    <p class="stats" id="course-stats"><bdi dir="ltr">17</bdi> كورس • أكثر من <bdi dir="ltr">600</bdi> فيديو على القناة</p>
     <div class="channel">
       <span class="subs"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d91a10" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><b data-community><span>أكثر من <bdi dir="ltr">97</bdi> ألف</span></b> <span data-t="subscribers">مشترك</span></span>
       <a class="subscribe" href="https://www.youtube.com/@a_r_94?sub_confirmation=1" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#d91a10" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span data-t="subscribe">اشترك بالقناة</span></a>
     </div>
-    <!-- Playlists of youtube.com/@a_r_94. Titles: c1…c11 (main) and m1…m6 (more) in TEXT below; video counts: data-videos. -->
+    <!-- Playlists of youtube.com/@a_r_94. Titles: c1…c11 and m1…m6 in TEXT below; video counts: data-videos. The first six are always shown. -->
     <ul class="courses">
       <li class="course" id="classic" data-group="classic">
         <div class="course-text">
@@ -243,8 +342,8 @@
       <li class="course ours">
         <div class="course-text">
           <span class="badge" data-t="ourApp">برنامجنا</span>
-          <h3 id="c2" data-t="c2"><bdi dir="ltr">Ctrl <span class="name-color">SIMU</span></bdi> – محاكي دوائر التحكم و PLC والنيوماتيك</h3>
-          <span class="count" data-videos="8"><bdi dir="ltr">8</bdi> فيديوهات</span>
+          <h3 id="c2" data-t="c2"><bdi dir="ltr">Ctrl <span class="name-color">SIMU</span></bdi></h3>
+          <span class="count" data-videos="9"><bdi dir="ltr">9</bdi> فيديوهات</span>
         </div>
         <a class="watch" id="c2-w" href="https://youtube.com/playlist?list=PLPzWU5e8K0s4&amp;si=IggTBIYYWpC64Hab" target="_blank" rel="noopener" aria-labelledby="c2-w c2" data-t="watch">شاهد</a>
       </li>
@@ -276,6 +375,10 @@
         </div>
         <a class="watch" id="c6-w" href="https://youtube.com/playlist?list=PL62FigrKPb91r-z5L8RSu3Gmde7Qf1lyC" target="_blank" rel="noopener" aria-labelledby="c6-w c6" data-t="watch">شاهد</a>
       </li>
+    </ul>
+    <details class="more">
+      <summary data-t="seeAll">كل الكورسات</summary>
+    <ul class="courses">
       <li class="course" data-group="autocad">
         <div class="course-text">
           <h3 id="c7" data-t="c7"><bdi dir="ltr">AutoCAD Electrical</bdi> – المستوى&nbsp;الثاني</h3>
@@ -311,56 +414,54 @@
         </div>
         <a class="watch" id="c11-w" href="https://youtube.com/playlist?list=PL62FigrKPb92Joup6UoBWyJP-f6vQib9V" target="_blank" rel="noopener" aria-labelledby="c11-w c11" data-t="watch">شاهد</a>
       </li>
-    </ul>
-    <h3 class="more-title" data-t="moreCourses">كورسات أخرى</h3>
-    <ul class="courses">
       <li class="course">
         <div class="course-text">
-          <h4 id="m1" data-t="m1">كورس برمجة الماكينات الصناعية</h4>
+          <h3 id="m1" data-t="m1">كورس برمجة الماكينات الصناعية</h3>
           <span class="count" data-videos="10"><bdi dir="ltr">10</bdi> فيديوهات</span>
         </div>
         <a class="watch" id="m1-w" href="https://youtube.com/playlist?list=PL62FigrKPb91ALXefHUrf25S6gWMBCoT_" target="_blank" rel="noopener" aria-labelledby="m1-w m1" data-t="watch">شاهد</a>
       </li>
       <li class="course">
         <div class="course-text">
-          <h4 id="m2" data-t="m2">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الأول</h4>
+          <h3 id="m2" data-t="m2">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الأول</h3>
           <span class="count" data-videos="11"><bdi dir="ltr">11</bdi> فيديو</span>
         </div>
         <a class="watch" id="m2-w" href="https://youtube.com/playlist?list=PL62FigrKPb92HWwNpZjxUvlJboGT_D24l" target="_blank" rel="noopener" aria-labelledby="m2-w m2" data-t="watch">شاهد</a>
       </li>
       <li class="course">
         <div class="course-text">
-          <h4 id="m3" data-t="m3">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الثاني</h4>
+          <h3 id="m3" data-t="m3">كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الثاني</h3>
           <span class="count" data-videos="21"><bdi dir="ltr">21</bdi> فيديو</span>
         </div>
         <a class="watch" id="m3-w" href="https://youtube.com/playlist?list=PL62FigrKPb91Qhcib4dV0Qijjl20FCv4d" target="_blank" rel="noopener" aria-labelledby="m3-w m3" data-t="watch">شاهد</a>
       </li>
       <li class="course">
         <div class="course-text">
-          <h4 id="m4" data-t="m4">كورس <bdi dir="ltr">PC SIMU</bdi> مع <bdi dir="ltr">S7-200</bdi></h4>
+          <h3 id="m4" data-t="m4">كورس <bdi dir="ltr">PC SIMU</bdi> مع <bdi dir="ltr">S7-200</bdi></h3>
           <span class="count" data-videos="10"><bdi dir="ltr">10</bdi> فيديوهات</span>
         </div>
         <a class="watch" id="m4-w" href="https://youtube.com/playlist?list=PL62FigrKPb91sUf_hN4PtfKUWp0fj8uxB" target="_blank" rel="noopener" aria-labelledby="m4-w m4" data-t="watch">شاهد</a>
       </li>
       <li class="course">
         <div class="course-text">
-          <h4 id="m5" data-t="m5">كورس الأردوينو</h4>
+          <h3 id="m5" data-t="m5">كورس الأردوينو</h3>
           <span class="count" data-videos="13"><bdi dir="ltr">13</bdi> فيديو</span>
         </div>
         <a class="watch" id="m5-w" href="https://youtube.com/playlist?list=PL62FigrKPb93IVuHinzIA5p_77RQn7o_p" target="_blank" rel="noopener" aria-labelledby="m5-w m5" data-t="watch">شاهد</a>
       </li>
       <li class="course">
         <div class="course-text">
-          <h4 id="m6" data-t="m6">كورس أجهزة القياس الكهربائية</h4>
+          <h3 id="m6" data-t="m6">كورس أجهزة القياس الكهربائية</h3>
           <span class="count" data-videos="7"><bdi dir="ltr">7</bdi> فيديوهات</span>
         </div>
         <a class="watch" id="m6-w" href="https://youtube.com/playlist?list=PL62FigrKPb901sQsKsVE-FUsEGYGJkJiR" target="_blank" rel="noopener" aria-labelledby="m6-w m6" data-t="watch">شاهد</a>
       </li>
     </ul>
+    </details>
   </section>
 
-  <section class="box" aria-labelledby="soc-h">
-    <h2 id="soc-h" data-t="follow">تابعنا وتواصل معنا</h2>
+  <section aria-labelledby="soc-h">
+    <h2 id="soc-h" data-t="follow">تواصل معنا</h2>
     <div class="social">
       <a class="soc yt" href="https://www.youtube.com/@a_r_94" target="_blank" rel="noopener">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#e62117" d="M9.8 15.1V8.9l5.4 3.1z"/></svg>YouTube</a>
@@ -378,44 +479,34 @@
   </section>
 </main>
 
+<a class="soc wa wa-float" href="https://wa.me/9647878438558?text=Hello%2C%20I%20have%20a%20question%20about%20Ctrl%20SIMU" target="_blank" rel="noopener" aria-label="WhatsApp +964 787 843 8558">
+  <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M8.6 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7s1.5-.6 1.7-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.5l.4-.5.3-.4v-.5z"/></svg><span class="num">+964 787 843 8558</span></a>
+
 <footer data-t="footer">© 2026 م. أحمد راضي - قناة تقنيات الهيتي</footer>
 
 <script>
+  // <build> tools/build.mjs runs this part too: after a change here, run "node tools/build.mjs".
   var TEXT = {
     ar: {
-      title: "Ctrl SIMU - تحميل",
-      description: "حمّل Ctrl SIMU من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب.",
+      title: "محاكي دوائر التحكم و PLC والنيوماتيك | Ctrl SIMU",
+      description: "حمّل Ctrl SIMU لويندوز من قناة تقنيات الهيتي: محاكي دوائر التحكم و PLC والنيوماتيك. ارسم الدوائر وشغّلها مباشرة على الحاسوب. مجاني للتجربة.",
       logoAlt: "شعار قناة تقنيات الهيتي",
       name: 'Ctrl <span class="name-color">SIMU</span>',
-      sub: "محاكي دوائر التحكم - تقنيات الهيتي",
-      lead: "ارسم دوائر السيطرة الكهربائية وشغّلها مباشرة على الحاسوب: مفاتيح تشغيل وإطفاء، كونتاكتورات، مؤقتات، أوفرلود، لمبات، محركات و PLC. من قناة تقنيات الهيتي.",
+      lead: 'ارسم دوائر الكهرباء و <bdi dir="ltr">PLC</bdi> والنيوماتيك وشغّلها مباشرة.',
       download: "تحميل البرنامج",
       version: "الإصدار",
       downloads: "عدد التحميلات",
-      windows: "ويندوز 10 / 11 (64 بت)",
-      free: "مجاني للتجربة، والتحديثات تصل تلقائياً داخل البرنامج.",
-      warnTitle: "إذا ظهر تحذير من ويندوز أو المتصفح",
-      step1: 'في المتصفح (Edge / Chrome): اضغط على النقاط الثلاث بجانب الملف ثم <span class="kbd">Keep</span> (الاحتفاظ).',
-      step2: 'شغّل الملف. إذا ظهرت نافذة زرقاء <span class="q">"Windows protected your PC"</span> اضغط <span class="kbd">More info</span> (مزيد من المعلومات).',
-      step3: 'ثم اضغط <span class="kbd">Run anyway</span> (التشغيل على أي حال) وأكمل التثبيت.',
-      warnWhy: "يظهر هذا التحذير لأن البرنامج جديد وغير منتشر بعد، وهو آمن ومن المصدر الرسمي.",
-      follow: "تابعنا وتواصل معنا",
+      windows: "ويندوز 10 / 11",
+      follow: "تواصل معنا",
       footer: "© 2026 م. أحمد راضي - قناة تقنيات الهيتي",
-      learners: "المستفيدون من الكورسات",
-      teaserTitle: "تعلّم مجاناً مع كورساتنا",
-      seeAll: "شوف كل الكورسات",
-      q1: "كلاسيك كنترول",
-      q2: '<bdi dir="ltr">PLC</bdi>',
-      q3: '<bdi dir="ltr">AutoCAD Electrical</bdi>',
-      q4: "سكادا",
-      coursesTitle: "تعلّم مع كورساتنا",
+      seeAll: "كل الكورسات",
+      coursesTitle: "كورساتنا",
       subscribers: "مشترك",
       subscribe: "اشترك بالقناة",
       watch: "شاهد",
       ourApp: "برنامجنا",
-      moreCourses: "كورسات أخرى",
       c1: "كورس الكلاسيك كنترول",
-      c2: '<bdi dir="ltr">Ctrl <span class="name-color">SIMU</span></bdi> – محاكي دوائر التحكم و PLC والنيوماتيك',
+      c2: '<bdi dir="ltr">Ctrl <span class="name-color">SIMU</span></bdi>',
       c3: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الأول (للمبتدئين)',
       c4: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثاني',
       c5: 'كورس <bdi dir="ltr">PLC</bdi> – المستوى&nbsp;الثالث',
@@ -430,40 +521,64 @@
       m3: 'كورس <bdi dir="ltr">Factory I/O</bdi> – المستوى&nbsp;الثاني',
       m4: 'كورس <bdi dir="ltr">PC SIMU</bdi> مع <bdi dir="ltr">S7-200</bdi>',
       m5: "كورس الأردوينو",
-      m6: "كورس أجهزة القياس الكهربائية"
+      m6: "كورس أجهزة القياس الكهربائية",
+      videoPlay: "تشغيل الفيديو التعريفي",
+      featuresTitle: "المميزات",
+      f1: "الريليه والكونتاكتور",
+      f1d: "ارسم الدائرة وشغّلها مباشرة.",
+      f2: "برمجة PLC",
+      f2d: 'برنامج سلم، ومحاكاة التحميل إلى الـ <bdi dir="ltr">PLC</bdi>.',
+      f3: "النيوماتيك",
+      f3d: "أسطوانات وصمامات وتحكم كهروهوائي.",
+      f4: "المختبرات",
+      f4d: "دائرتك تشغّل مصنعاً صغيراً متحركاً.",
+      f5: "المنحنى ونموذج العملية",
+      f5d: "شاهد الضغط والمستوى يتغيران مباشرة.",
+      f6: "العرض الواقعي",
+      f6d: "لوحة وقواطع ومحركات تعمل أمامك.",
+      f7: "الدروس والشهادات",
+      f7d: "32 درساً في 4 دورات، مع شهادة مشاركة.",
+      compareTitle: 'مجاني أم <bdi dir="ltr">Pro</bdi>؟',
+      colFree: "مجاني",
+      r1: "دوائر الريليه",
+      r2: "المختبرات",
+      r3: 'الحفظ و <bdi dir="ltr">PDF</bdi>',
+      r4: '<bdi dir="ltr">PLC</bdi> كامل',
+      r5: "نيوماتيك كامل",
+      r6: "كل الدروس",
+      r7: "الشهادات",
+      waPro: "مرحباً، أريد الاشتراك في نسخة Pro لبرنامج Ctrl SIMU.",
+      faqTitle: "أسئلة شائعة",
+      q1t: "ظهر تحذير من ويندوز؟",
+      a1: 'البرنامج آمن لكنه جديد. في المتصفح: <span class="kbd">⋯ Keep</span><br>وفي ويندوز: <span class="kbd">More info</span> ثم <span class="kbd">Run anyway</span>',
+      q2t: "ما الفرق بين المجاني و Pro؟",
+      a2: 'المجاني: 3 شبكات <bdi dir="ltr">PLC</bdi>، أسطوانة واحدة، 12 درساً.<br><bdi dir="ltr">Pro</bdi>: كل الميزات بدون هذه الحدود.',
+      q3t: "كيف أحصل على Pro؟",
+      a3: "جرّبه مجاناً 7 أيام من داخل البرنامج.<br>للاشتراك: «مساعدة» ← «خطط الاشتراك…»",
+      q4t: "كيف تصل التحديثات؟",
+      a4: "يخبرك البرنامج عند صدور إصدار جديد.<br>مشاريعك وتفعيلك تبقى كما هي.",
+      q5t: "ما متطلبات التشغيل؟",
+      a5: 'ويندوز 10 أو 11 (64 بت).<br>يُثبَّت <bdi dir="ltr">WebView2</bdi> تلقائياً إذا لم يكن موجوداً.',
+      getPro: 'احصل على <bdi dir="ltr">Pro</bdi>'
     },
     en: {
-      title: "Ctrl SIMU - Download",
-      description: "Download Ctrl SIMU by Taqniyat Al-Hiti: control circuit, PLC & pneumatics simulator. Draw circuits and run them live on your PC.",
+      title: "Ctrl SIMU – Control Circuit, PLC & Pneumatics Simulator",
+      description: "Download Ctrl SIMU for Windows by Taqniyat Al-Hiti: control circuit, PLC & pneumatics simulator. Draw circuits and run them live on your PC. Free demo.",
       logoAlt: "Taqniyat Al-Hiti channel logo",
       name: 'Ctrl <span class="name-color">SIMU</span>',
-      sub: "Control Circuit Simulator - Taqniyat Al-Hiti",
-      lead: "Draw electrical control circuits and run them live on your PC: pushbuttons, contactors, timers, overloads, lamps, motors and a PLC. From the Taqniyat Al-Hiti channel.",
+      lead: "Draw electrical, PLC and pneumatic circuits, and run them live.",
       download: "Download",
       version: "Version",
       downloads: "Downloads",
-      windows: "Windows 10 / 11 (64-bit)",
-      free: "Free demo; updates arrive automatically inside the app.",
-      warnTitle: "If Windows or the browser warns you",
-      step1: 'In the browser (Edge / Chrome): click the three dots next to the file, then <span class="kbd">Keep</span>.',
-      step2: 'Run the file. If a blue <span class="q">"Windows protected your PC"</span> window appears, click <span class="kbd">More info</span>.',
-      step3: 'Click <span class="kbd">Run anyway</span> and finish the setup.',
-      warnWhy: "This warning appears because the app is new; it is safe and comes from the official source.",
-      follow: "Follow and contact us",
+      windows: "Windows 10 / 11",
+      follow: "Contact us",
       footer: "© 2026 Eng. Ahmed Radhi - Taqniyat Al-Hiti",
-      learners: "Course beneficiaries",
-      teaserTitle: "Learn for free with our courses",
-      seeAll: "See all courses",
-      q1: "Classic Control",
-      q2: "PLC",
-      q3: "AutoCAD Electrical",
-      q4: "SCADA",
-      coursesTitle: "Learn with our courses",
+      seeAll: "All courses",
+      coursesTitle: "Our courses",
       subscribers: "subscribers",
       subscribe: "Subscribe",
       watch: "Watch",
       ourApp: "Our app",
-      moreCourses: "More courses",
       c1: "Classic Control Course",
       c2: 'Ctrl <span class="name-color">SIMU</span>',
       c3: "PLC Course – Level&nbsp;1 (Beginners)",
@@ -480,40 +595,64 @@
       m3: "Factory I/O Course – Level&nbsp;2",
       m4: "PC SIMU with S7-200",
       m5: "Arduino Course",
-      m6: "Electrical Measuring Instruments"
+      m6: "Electrical Measuring Instruments",
+      videoPlay: "Play the intro video (in Arabic)",
+      featuresTitle: "Features",
+      f1: "Relays and contactors",
+      f1d: "Draw the circuit and run it live.",
+      f2: "PLC programming",
+      f2d: "Ladder logic, with simulated Download to PLC.",
+      f3: "Pneumatics",
+      f3d: "Cylinders, valves and electro-pneumatics.",
+      f4: "Labs",
+      f4d: "Your circuit drives a small animated factory.",
+      f5: "Trend + process model",
+      f5d: "Watch pressure and level change live.",
+      f6: "Realistic view",
+      f6d: "Panel, breakers and motors, operated live.",
+      f7: "Lessons + certificates",
+      f7d: "32 lessons, 4 courses, certificate of participation.",
+      compareTitle: "Free vs Pro",
+      colFree: "Free",
+      r1: "Relay circuits",
+      r2: "Labs",
+      r3: "Save / PDF",
+      r4: "Full PLC",
+      r5: "Full pneumatics",
+      r6: "All lessons",
+      r7: "Certificates",
+      waPro: "Hello, I would like to subscribe to the Pro version of Ctrl SIMU.",
+      faqTitle: "Frequently asked questions",
+      q1t: "Windows shows a warning?",
+      a1: 'It is safe, just new. Browser: <span class="kbd">⋯ Keep</span><br>Windows: <span class="kbd">More info</span> then <span class="kbd">Run anyway</span>',
+      q2t: "What does Pro add?",
+      a2: "Free: 3 PLC networks, 1 cylinder, 12 lessons.<br>Pro: every feature, without these limits.",
+      q3t: "How do I get Pro?",
+      a3: "Try it free for 7 days inside the app.<br>To subscribe: Help > Subscription plans…",
+      q4t: "How do updates work?",
+      a4: "The app tells you when a new version is out.<br>Your projects and activation stay.",
+      q5t: "What do I need?",
+      a5: "Windows 10 or 11 (64-bit).<br>WebView2 is installed if it is missing.",
+      getPro: "Get Pro"
     },
     sv: {
-      title: "Ctrl SIMU - Ladda ner",
-      description: "Ladda ner Ctrl SIMU från Taqniyat Al-Hiti: simulator för styrkretsar, PLC och pneumatik. Rita kretsar och kör dem direkt på datorn.",
+      title: "Ctrl SIMU – simulator för styrkretsar, PLC och pneumatik",
+      description: "Ladda ner Ctrl SIMU för Windows från Taqniyat Al-Hiti: simulator för styrkretsar, PLC och pneumatik. Rita kretsar och kör dem direkt på datorn. Gratis demo.",
       logoAlt: "Logotyp för kanalen Taqniyat Al-Hiti",
       name: 'Ctrl <span class="name-color">SIMU</span>',
-      sub: "Simulator för styrkretsar - Taqniyat Al-Hiti",
-      lead: "Rita elektriska styrkretsar och kör dem direkt på datorn: tryckknappar, kontaktorer, tidreläer, överlastskydd, lampor, motorer och en PLC. Från kanalen Taqniyat Al-Hiti.",
+      lead: "Rita el-, PLC- och pneumatikkretsar och kör dem direkt.",
       download: "Ladda ner",
       version: "Version",
       downloads: "Nedladdningar",
-      windows: "Windows 10 / 11 (64-bitars)",
-      free: "Gratis demo; uppdateringar kommer automatiskt i appen.",
-      warnTitle: "Om Windows eller webbläsaren varnar",
-      step1: 'I webbläsaren (Edge / Chrome): klicka på de tre punkterna bredvid filen och sedan på <span class="kbd">Keep</span> (Behåll).',
-      step2: 'Kör filen. Om ett blått fönster visas, <span class="q">"Windows protected your PC"</span>, klicka på <span class="kbd">More info</span> (Mer information).',
-      step3: 'Klicka på <span class="kbd">Run anyway</span> (Kör ändå) och slutför installationen.',
-      warnWhy: "Varningen visas eftersom appen är ny; den är säker och kommer från den officiella källan.",
-      follow: "Följ och kontakta oss",
+      windows: "Windows 10 / 11",
+      follow: "Kontakta oss",
       footer: "© 2026 Ing. Ahmed Radhi - Taqniyat Al-Hiti",
-      learners: "Har haft nytta av kurserna",
-      teaserTitle: "Lär dig gratis med våra kurser",
-      seeAll: "Se alla kurser",
-      q1: "Klassisk styrteknik",
-      q2: "PLC",
-      q3: "AutoCAD Electrical",
-      q4: "SCADA",
-      coursesTitle: "Lär dig med våra kurser",
+      seeAll: "Alla kurser",
+      coursesTitle: "Våra kurser",
       subscribers: "prenumeranter",
       subscribe: "Prenumerera",
       watch: "Titta",
       ourApp: "Vår app",
-      moreCourses: "Fler kurser",
       c1: "Kurs i klassisk styrteknik",
       c2: 'Ctrl <span class="name-color">SIMU</span>',
       c3: "PLC-kurs – nivå&nbsp;1 (nybörjare)",
@@ -530,40 +669,64 @@
       m3: "Factory I/O-kurs – nivå&nbsp;2",
       m4: "PC SIMU med S7-200",
       m5: "Arduino-kurs",
-      m6: "Elektriska mätinstrument"
+      m6: "Elektriska mätinstrument",
+      videoPlay: "Spela introduktionsvideon (på arabiska)",
+      featuresTitle: "Funktioner",
+      f1: "Reläer och kontaktorer",
+      f1d: "Rita kretsen och kör den direkt.",
+      f2: "PLC-programmering",
+      f2d: "Ladder, med simulerad nedladdning till PLC.",
+      f3: "Pneumatik",
+      f3d: "Cylindrar, ventiler och elektropneumatik.",
+      f4: "Labbar",
+      f4d: "Din krets styr en liten animerad fabrik.",
+      f5: "Trend + processmodell",
+      f5d: "Se tryck och nivå ändras i realtid.",
+      f6: "Realistisk vy",
+      f6d: "Skåp, brytare och motorer som manövreras direkt.",
+      f7: "Lektioner + intyg",
+      f7d: "32 lektioner, 4 kurser, deltagarintyg.",
+      compareTitle: "Gratis eller Pro",
+      colFree: "Gratis",
+      r1: "Reläkretsar",
+      r2: "Labbar",
+      r3: "Spara / PDF",
+      r4: "Komplett PLC",
+      r5: "Komplett pneumatik",
+      r6: "Alla lektioner",
+      r7: "Kursintyg",
+      waPro: "Hej, jag vill prenumerera på Pro-versionen av Ctrl SIMU.",
+      faqTitle: "Vanliga frågor",
+      q1t: "Varnar Windows?",
+      a1: 'Säker, bara ny. Webbläsare: <span class="kbd">⋯ Keep</span><br>Windows: <span class="kbd">More info</span> sedan <span class="kbd">Run anyway</span>',
+      q2t: "Vad skiljer Gratis och Pro?",
+      a2: "Gratis: 3 PLC-nätverk, 1 cylinder, 12 lektioner.<br>Pro: alla funktioner, utan dessa gränser.",
+      q3t: "Hur får jag Pro?",
+      a3: "Prova gratis i 7 dagar direkt i appen.<br>Prenumerera: Hjälp > Prenumerationer…",
+      q4t: "Hur fungerar uppdateringar?",
+      a4: "Appen säger till när en ny version finns.<br>Dina projekt och din aktivering finns kvar.",
+      q5t: "Vad behöver jag?",
+      a5: "Windows 10 eller 11 (64-bitars).<br>WebView2 installeras om det saknas.",
+      getPro: "Skaffa Pro"
     },
     fr: {
-      title: "Ctrl SIMU - Télécharger",
-      description: "Téléchargez Ctrl SIMU de Taqniyat Al-Hiti : simulateur de circuits de commande, API et pneumatique. Dessinez des circuits et faites-les fonctionner en direct sur votre PC.",
+      title: "Ctrl SIMU – simulateur de circuits de commande, PLC et pneumatique",
+      description: "Téléchargez Ctrl SIMU pour Windows, par Taqniyat Al-Hiti : simulateur de circuits de commande, API (PLC) et pneumatique. Dessinez et simulez en direct. Démo gratuite.",
       logoAlt: "Logo de la chaîne Taqniyat Al-Hiti",
       name: 'Ctrl <span class="name-color">SIMU</span>',
-      sub: "Simulateur de circuits de commande - Taqniyat Al-Hiti",
-      lead: "Dessinez des circuits de commande électriques et faites-les fonctionner en direct sur votre PC : boutons-poussoirs, contacteurs, temporisateurs, relais thermiques, voyants, moteurs et un PLC. Par la chaîne Taqniyat Al-Hiti.",
+      lead: "Dessinez vos circuits électriques, PLC et pneumatiques, et testez-les en direct.",
       download: "Télécharger",
       version: "Version",
       downloads: "Téléchargements",
-      windows: "Windows 10 / 11 (64 bits)",
-      free: "Démo gratuite ; les mises à jour arrivent automatiquement dans l'application.",
-      warnTitle: "Si Windows ou le navigateur vous avertit",
-      step1: 'Dans le navigateur (Edge / Chrome) : cliquez sur les trois points à côté du fichier, puis sur <span class="kbd">Keep</span> (Conserver).',
-      step2: 'Lancez le fichier. Si une fenêtre bleue <span class="q">"Windows protected your PC"</span> apparaît, cliquez sur <span class="kbd">More info</span> (Informations complémentaires).',
-      step3: 'Cliquez sur <span class="kbd">Run anyway</span> (Exécuter quand même) et terminez l\'installation.',
-      warnWhy: "Cet avertissement apparaît parce que l'application est récente ; elle est sûre et provient de la source officielle.",
-      follow: "Suivez-nous et contactez-nous",
+      windows: "Windows 10 / 11",
+      follow: "Contactez-nous",
       footer: "© 2026 Ing. Ahmed Radhi - Taqniyat Al-Hiti",
-      learners: "Bénéficiaires des cours",
-      teaserTitle: "Apprenez gratuitement avec nos cours",
-      seeAll: "Voir tous les cours",
-      q1: "Commande classique",
-      q2: "PLC",
-      q3: "AutoCAD Electrical",
-      q4: "SCADA",
-      coursesTitle: "Apprenez avec nos cours",
+      seeAll: "Tous les cours",
+      coursesTitle: "Nos cours",
       subscribers: "abonnés",
       subscribe: "S'abonner",
       watch: "Regarder",
       ourApp: "Notre appli",
-      moreCourses: "Autres cours",
       c1: "Cours de commande classique",
       c2: 'Ctrl <span class="name-color">SIMU</span>',
       c3: "Cours PLC – niveau&nbsp;1 (débutants)",
@@ -580,14 +743,52 @@
       m3: "Cours Factory I/O – niveau&nbsp;2",
       m4: "PC SIMU avec S7-200",
       m5: "Cours Arduino",
-      m6: "Appareils de mesure électriques"
+      m6: "Appareils de mesure électriques",
+      videoPlay: "Lire la vidéo de présentation (en arabe)",
+      featuresTitle: "Fonctions",
+      f1: "Relais et contacteurs",
+      f1d: "Dessinez le circuit et testez-le en direct.",
+      f2: "Programmation PLC",
+      f2d: "Ladder, avec chargement simulé dans l'automate.",
+      f3: "Pneumatique",
+      f3d: "Vérins, distributeurs et électropneumatique.",
+      f4: "Labos",
+      f4d: "Votre circuit pilote une petite usine animée.",
+      f5: "Courbes + procédé",
+      f5d: "Pression et niveau changent en direct.",
+      f6: "Vue réaliste",
+      f6d: "Armoire, disjoncteurs et moteurs, manœuvrés en direct.",
+      f7: "Leçons + certificats",
+      f7d: "32 leçons, 4 cours, certificat de participation.",
+      compareTitle: "Gratuit ou Pro",
+      colFree: "Gratuit",
+      r1: "Circuits à relais",
+      r2: "Labos",
+      r3: "Enregistrer / PDF",
+      r4: "PLC complet",
+      r5: "Pneumatique complète",
+      r6: "Toutes les leçons",
+      r7: "Certificats",
+      waPro: "Bonjour, je souhaite m'abonner à la version Pro de Ctrl SIMU.",
+      faqTitle: "Questions fréquentes",
+      q1t: "Windows affiche un avertissement&nbsp;?",
+      a1: 'Sûre, juste récente. Navigateur&nbsp;: <span class="kbd">⋯ Keep</span><br>Windows&nbsp;: <span class="kbd">More info</span> puis <span class="kbd">Run anyway</span>',
+      q2t: "Gratuit ou Pro&nbsp;: quelle différence&nbsp;?",
+      a2: "Gratuit&nbsp;: 3 réseaux PLC, 1 vérin, 12 leçons.<br>Pro&nbsp;: toutes les fonctions, sans ces limites.",
+      q3t: "Comment obtenir Pro&nbsp;?",
+      a3: "Essai gratuit de 7 jours dans l'application.<br>S'abonner&nbsp;: Aide > Formules d'abonnement…",
+      q4t: "Comment se font les mises à jour&nbsp;?",
+      a4: "L'application signale chaque nouvelle version.<br>Vos projets et votre activation restent.",
+      q5t: "De quoi ai-je besoin&nbsp;?",
+      a5: "Windows 10 ou 11 (64 bits).<br>WebView2 est installé s'il est absent.",
+      getPro: "Obtenir Pro"
     }
   };
 
   // One number for the course beneficiaries and the YouTube subscribers: "communityCount" in site.json.
   // The value here is only shown when site.json cannot be loaded.
   var community = 97000;
-  // Videos on the whole channel, for the teaser line: "channelVideos" in site.json (same fallback rule).
+  // Videos on the whole channel, for the line under the title of the courses: "channelVideos" in site.json (same fallback rule).
   var channelVideos = 600;
 
   // 97000 → "أكثر من 97 ألف" / "97K+", 1000000 → "أكثر من 1 مليون" / "1M+". Rounds down, so it stays true.
@@ -597,30 +798,34 @@
     if (lang !== "ar") return '<bdi dir="ltr">' + num + (million ? "M" : n >= 1000 ? "K" : "") + "+</bdi>";
     return '<span>أكثر من <bdi dir="ltr">' + num + "</bdi>" + (million ? " مليون" : n >= 1000 ? " ألف" : "") + "</span>";
   }
-  function showCommunity() {
-    var els = document.querySelectorAll("[data-community]");
-    for (var i = 0; i < els.length; i++) els[i].innerHTML = communityHtml(community, document.documentElement.lang);
-  }
-  // Teaser line: the number of courses is counted from the cards below.
-  function showCourseStats() {
-    var n = '<bdi dir="ltr">' + document.querySelectorAll(".course").length + "</bdi> ";
-    var v = channelVideos.toLocaleString("en-US");
+  // Line under the title of the courses: the number of courses is counted from the cards of the page.
+  function courseStatsHtml(courses, videos, lang) {
+    var n = '<bdi dir="ltr">' + courses + "</bdi> ";
+    var v = videos.toLocaleString("en-US");
     var plus = ' • <bdi dir="ltr">' + v + "+</bdi> ";
-    document.getElementById("course-stats").innerHTML = {
+    return {
       ar: n + 'كورس • أكثر من <bdi dir="ltr">' + v + "</bdi> فيديو على القناة",
       en: n + "courses" + plus + "videos on the channel",
       sv: n + "kurser" + plus + "videor på kanalen",
       fr: n + "cours" + plus + "vidéos sur la chaîne"
-    }[document.documentElement.lang];
+    }[lang];
+  }
+  function videosHtml(n, lang) {
+    var word = lang === "ar" ? (n >= 3 && n <= 10 ? "فيديوهات" : "فيديو") : { en: "videos", sv: "videor", fr: "vidéos" }[lang];
+    return '<bdi dir="ltr">' + n + "</bdi> " + word;
+  }
+  // </build>
+
+  function showCommunity() {
+    var els = document.querySelectorAll("[data-community]");
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = communityHtml(community, document.documentElement.lang);
+  }
+  function showCourseStats() {
+    document.getElementById("course-stats").innerHTML = courseStatsHtml(document.querySelectorAll(".course").length, channelVideos, document.documentElement.lang);
   }
   function showVideoCounts() {
-    var lang = document.documentElement.lang;
     var els = document.querySelectorAll("[data-videos]");
-    for (var i = 0; i < els.length; i++) {
-      var n = Number(els[i].getAttribute("data-videos"));
-      var word = lang === "ar" ? (n >= 3 && n <= 10 ? "فيديوهات" : "فيديو") : { en: "videos", sv: "videor", fr: "vidéos" }[lang];
-      els[i].innerHTML = '<bdi dir="ltr">' + n + "</bdi> " + word;
-    }
+    for (var i = 0; i < els.length; i++) els[i].innerHTML = videosHtml(Number(els[i].getAttribute("data-videos")), document.documentElement.lang);
   }
 
   function applyLang(lang) {
@@ -636,31 +841,54 @@
       var key = nodes[i].getAttribute("data-t");
       if (t[key] != null) nodes[i].innerHTML = t[key]; // fixed strings above, no user input
     }
-    var btns = document.querySelectorAll(".lang-switch button");
-    for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === lang ? "true" : "false");
+    // data-label: a text for screen readers and search engines (alt of a picture, aria-label of a link).
+    var labels = document.querySelectorAll("[data-label]");
+    for (var k = 0; k < labels.length; k++) labels[k].setAttribute(labels[k].tagName === "IMG" ? "alt" : "aria-label", t[labels[k].getAttribute("data-label")]);
+    var links = document.querySelectorAll(".lang-switch a");
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute("data-lang") === lang) links[j].setAttribute("aria-current", "true");
+      else links[j].removeAttribute("aria-current");
+    }
+    document.getElementById("get-pro").href = "https://wa.me/9647878438558?text=" + encodeURIComponent(t.waPro);
     showCommunity();
     showVideoCounts();
     showCourseStats();
-    document.querySelector(".teaser-bar").setAttribute("aria-label", t.teaserTitle + " - " + t.seeAll);
   }
 
   applyLang(TEXT[document.documentElement.lang] ? document.documentElement.lang : "ar");
 
+  // The language links are normal links (/ar/, /en/, …). The choice is also remembered for the main address.
   document.querySelector(".lang-switch").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-lang]");
-    if (!b) return;
-    var lang = b.getAttribute("data-lang");
-    try { localStorage.setItem("ccs-lang", lang); } catch (err) {}
-    applyLang(lang);
+    var a = e.target.closest("a[data-lang]");
+    if (a) try { localStorage.setItem("ccs-lang", a.getAttribute("data-lang")); } catch (err) {}
   });
 
-  // #classic, #plc, #autocad and #scada (the chips, or a shared link): the browser scrolls to the group's first card,
-  // and this lights up the group's cards for about 2 seconds, one group at a time.
+  // The video: nothing is loaded from YouTube before the click. Without JavaScript, or with Ctrl / middle click, it is a normal link.
+  document.getElementById("video").addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var box = document.createElement("div");
+    box.className = "video";
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + this.getAttribute("data-video") + "?autoplay=1&rel=0";
+    f.title = this.getAttribute("aria-label");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    this.replaceWith(box);
+    f.focus();
+  });
+
+  // Shared links with #classic, #plc, #autocad or #scada: the group's first card comes into view (the list opens if it is closed),
+  // and the group's cards light up for about 2 seconds.
   (function () {
     var timer;
     function light() {
       var cards = document.querySelectorAll("[data-group]");
       var group = location.hash.slice(1);
+      var first = document.getElementById(group), closed = first && first.closest("details:not([open])");
+      if (closed) { closed.open = true; first.scrollIntoView(); }
       clearTimeout(timer);
       for (var i = 0; i < cards.length; i++) cards[i].classList.toggle("lit", cards[i].getAttribute("data-group") === group);
       timer = setTimeout(function () {
@@ -669,11 +897,6 @@
     }
     window.addEventListener("hashchange", light);
     window.addEventListener("load", light);
-    // Pressing the same chip again does not change the address, so it needs its own call.
-    document.querySelector(".quick").addEventListener("click", function (e) {
-      var a = e.target.closest("a");
-      if (a && a.hash === location.hash) light();
-    });
   })();
 
   // site.json is read from techalheety.github.io on purpose: the installed apps read it there too, so there is only one copy.

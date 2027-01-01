@@ -78,7 +78,16 @@ function make(lang, own) {
     head = one(head, /<meta property="og:locale" [\s\S]*?(?=<meta name="twitter)/, () =>
       `<meta property="og:locale" content="${LOCALE[lang]}">\n` + LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LOCALE[l]}">\n`).join(""));
   }
-  return head + body + tail;
+  return structuredData(head, own ? SITE + lang + "/" : SITE, own) + body + tail;
+}
+
+/** The JSON-LD for search engines: the site itself only on the main page (Google reads the site name only there), the program on every page with that page's address and shared text. */
+function structuredData(head, url, own) {
+  const about = head.match(/<meta property="og:description" content="([^"]*)"/)[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+  if (own) head = one(head, /<script type="application\/ld\+json" id="ld-site">[\s\S]*?<\/script>\n/, () => "");
+  head = one(head, /("url": ")[^"]*(",\n  "description": )"(?:[^"\\]|\\.)*"/, (_, a, b) => a + url + b + JSON.stringify(about).replace(/</g, "\\u003c"));
+  for (const [, json] of head.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(json);
+  return head;
 }
 
 const alternates = [...LANGS.map((l) => [l, SITE + l + "/"]), ["x-default", SITE]]
